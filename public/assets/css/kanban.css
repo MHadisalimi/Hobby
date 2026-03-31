@@ -1,0 +1,375 @@
+/* -------------------------------------------------------
+   Global Layout
+------------------------------------------------------- */
+
+.shtr-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f5f6f8;
+    font-family: IRANSans, Inter, sans-serif;
+}
+
+/* -------------------------------------------------------
+   Top Bar
+------------------------------------------------------- */
+
+.shtr-topbar {
+    height: 60px;
+    background: #ffffff;
+    padding: 0 20px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shtr-topbar h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* -------------------------------------------------------
+   Layout: Board + Activity Panel
+------------------------------------------------------- */
+
+.shtr-layout {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* -------------------------------------------------------
+   Kanban Board Area
+------------------------------------------------------- */
+
+#shtr-kanban-board {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    overflow-x: auto;
+}
+
+.kanban-column {
+    width: 300px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.kanban-column-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.kanban-column-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.kanban-tasks, .kanban-items {
+    padding: 12px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Drag highlight */
+
+.kanban-items.drag-over {
+    background: #e3f2fd;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+/* -------------------------------------------------------
+   Task Cards
+------------------------------------------------------- */
+
+.kanban-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    cursor: grab;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.1);
+}
+
+.kanban-card.dragging {
+    opacity: 0.4;
+}
+
+/* Card Title */
+
+.kanban-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Priority badges */
+
+.kanban-badge,
+.task-label {
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge-low,
+.task-label.low { background: #2aa8ff; }
+
+.badge-medium,
+.task-label.medium { background: #ffb300; }
+
+.badge-high,
+.task-label.high { background: #e53935; }
+
+/* Avatars */
+
+.task-members {
+    margin-top: 6px;
+    display: flex;
+    gap: 4px;
+}
+
+.task-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 2px rgba(0,0,0,0.2);
+}
+
+/* -------------------------------------------------------
+   Activity Panel
+------------------------------------------------------- */
+
+.kanban-activity {
+    width: 300px;
+    background: #ffffff;
+    border-left: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    padding: 10px;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 14px;
+}
+
+.activity-time {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* -------------------------------------------------------
+   Presence System
+------------------------------------------------------- */
+
+.kanban-presence {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.online-user {
+    background: #eee;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.task-focus {
+    background: #0073aa;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+/* -------------------------------------------------------
+   Typing Indicator
+------------------------------------------------------- */
+
+.typing-indicator {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* -------------------------------------------------------
+   Comments
+------------------------------------------------------- */
+
+.task-comment {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.comment-body {
+    background: #f5f6f8;
+    padding: 10px;
+    border-radius: 8px;
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.comment-time {
+    color: #888;
+}
+
+/* Mentions */
+
+.mention {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------
+   Mentions Dropdown
+------------------------------------------------------- */
+
+.mention-dropdown,
+.mention-box {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 220px;
+    max-height: 200px;
+    overflow: auto;
+    z-index: 9999;
+    display: none;
+}
+
+.mention-item {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.mention-item:hover {
+    background: #f2f4ff;
+}
+
+/* Mention toast */
+
+.mention-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2b7cff;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .3s ease;
+    z-index: 9999;
+}
+
+.mention-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* -------------------------------------------------------
+   Modal
+------------------------------------------------------- */
+
+.task-modal,
+.shtr-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.43);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.task-modal-content,
+.shtr-modal-content {
+    width: 420px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: modalFade .25s ease;
+}
+
+@keyframes modalFade {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+.task-modal-body input,
+.task-modal-body textarea,
+.task-modal-body select,
+.shtr-modal-content input,
+.shtr-modal-content textarea,
+.shtr-modal-content select {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.task-modal-body button,
+.modal-actions button {
+    width: 100%;
+    padding: 12px;
+    background: #6366f1;
+    border: none;
+    color: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.task-modal-body button:hover {
+    background: #4f46e5;
+}
+
+/* Danger button */
+
+.danger {
+    background: #e53935 !important;
+}

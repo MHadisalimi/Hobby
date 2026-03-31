@@ -1,0 +1,16 @@
+{
+    "name": "behnam/websocket",
+    "autoload": {
+        "psr-4": {
+            "Behnam\\Websocket\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "hadi"
+        }
+    ],
+    "require": {
+        "cboden/ratchet": "^0.4.4"
+    }
+}
